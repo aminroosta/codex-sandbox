@@ -47,6 +47,10 @@
 (allow file-read* (subpath "/Users/amin/.cache/"))
 (allow file-write* (subpath "/Users/amin/.cache/"))
 
+; .matplotlib
+(allow file-read* (subpath "/Users/amin/.matplotlib/"))
+(allow file-write* (subpath "/Users/amin/.matplotlib/"))
+
 ; mise
 (allow file-read* (subpath "/opt/homebrew/Cellar/mise"))
 (allow file-read* (subpath "/Users/amin/Library/Caches/mise"))
