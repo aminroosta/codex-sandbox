@@ -1,5 +1,5 @@
-; Initial sandbox profile for opencode CLI
-; Goal: allow read/write in /Users/amin/dev and /Users/amin/.config/opencode
+; Initial sandbox profile for Codex CLI
+; Goal: allow read/write in /Users/amin/dev and /Users/amin/.codex
 
 (version 1)
 (debug deny)
@@ -12,37 +12,6 @@
 (deny file-write*)
 (deny file-read* (subpath "/Users/amin"))
 
-; Restrict subprocess execution to trusted locations/binaries.
-; Keep (allow default), but make process-exec default-deny.
-(deny process-exec)
-
-; Allow the primary opencode binary.
-(allow process-exec (literal "/Users/amin/.opencode/bin/opencode"))
-
-; Allow execution from standard system and toolchain locations.
-(allow process-exec (subpath "/bin"))
-(allow process-exec (subpath "/usr/bin"))
-(allow process-exec (subpath "/usr/sbin"))
-(allow process-exec (subpath "/Library/Developer/CommandLineTools/usr/bin"))
-(allow process-exec (subpath "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework"))
-(allow process-exec (subpath "/opt/homebrew/bin"))
-(allow process-exec (subpath "/opt/homebrew/Cellar"))
-(allow process-exec (subpath "/opt/homebrew/Cellar/mise"))
-(allow process-exec (subpath "/usr/local/bin"))
-(allow process-exec (subpath "/Applications/Docker.app/Contents/Resources/bin"))
-(allow process-exec (subpath "/Users/amin/.local/share/mise/installs"))
-(allow process-exec (subpath "/Users/amin/.local/share/mise/shims"))
-(allow process-exec (subpath "/Users/amin/.local/share/uv/python"))
-(allow process-exec (subpath "/Users/amin/.cargo/bin"))
-(allow process-exec (subpath "/Users/amin/.config/opencode/skills"))
-
-; Allow running project-local tools (venvs, node_modules/.bin, scripts).
-(allow process-exec (subpath "/Users/amin/dev"))
-
-; Re-block high-risk launcher helpers.
-(deny process-exec (literal "/bin/launchctl"))
-(deny process-exec (literal "/usr/bin/open"))
-
 ; ~/dev/
 (allow file-read* (subpath "/Users/amin/dev"))
 (allow file-write* (subpath "/Users/amin/dev"))
@@ -54,34 +23,29 @@
 (allow file-write* (subpath "/private/var/folders"))
 (allow file-write* (literal "/dev/null"))
 
-; .config dir
-(allow file-read* (subpath "/Users/amin/.config/opencode"))
-(allow file-write* (subpath "/Users/amin/.config/opencode"))
+; Codex home dir
+(allow file-read* (subpath "/Users/amin/.codex"))
+(allow file-write* (subpath "/Users/amin/.codex"))
+
+; ~/.config dirs
 (allow file-read* (subpath "/Users/amin/.config/nvim"))
 (allow file-write* (subpath "/Users/amin/.config/nvim"))
 (allow file-read* (subpath "/Users/amin/.config/gh"))
 (allow file-read* (subpath "/Users/amin/.config/git"))
+(allow file-read* (subpath "/Users/amin/.bun"))
 
 ; .local -> share -> {app}
-(allow file-read* (subpath "/Users/amin/.local/share/opencode"))
-(allow file-write* (subpath "/Users/amin/.local/share/opencode"))
-(allow file-read* (subpath "/Users/amin/.local/share/opentui"))
-(allow file-write* (subpath "/Users/amin/.local/share/opentui"))
 (allow file-read* (subpath "/Users/amin/.local/share/uv"))
 (allow file-write* (subpath "/Users/amin/.local/share/uv"))
 (allow file-read* (subpath "/Users/amin/.local/share/mise"))
 
 ; .local -> state -> {app}
-(allow file-read* (subpath "/Users/amin/.local/state/opencode"))
-(allow file-write* (subpath "/Users/amin/.local/state/opencode"))
 (allow file-read* (subpath "/Users/amin/.local/state/mise"))
 (allow file-write* (subpath "/Users/amin/.local/state/mise"))
 
-; .cache -> {app}
-(allow file-read* (subpath "/Users/amin/.cache/opencode"))
-(allow file-write* (subpath "/Users/amin/.cache/opencode"))
-(allow file-read* (subpath "/Users/amin/.cache/uv"))
-(allow file-write* (subpath "/Users/amin/.cache/uv"))
+; .cache
+(allow file-read* (subpath "/Users/amin/.cache/"))
+(allow file-write* (subpath "/Users/amin/.cache/"))
 
 ; mise
 (allow file-read* (subpath "/opt/homebrew/Cellar/mise"))
@@ -97,17 +61,21 @@
 (allow file-read* (literal "/Users/amin/.tool-versions"))
 (allow file-read* (literal "/Users/amin/.bash_profile"))
 (allow file-read* (subpath "/Users/amin/Library/Application\ Support/Google/Chrome Canary/"))
-(allow file-read* (subpath "/Users/amin/.opencode"))
 
 
 ; Allow minimal directory metadata lookup needed for path traversal.
 (allow file-read-metadata (literal "/"))
 (allow file-read-metadata (literal "/Users"))
 (allow file-read-metadata (literal "/Users/amin"))
+(allow file-read-metadata (literal "/Users/amin/.bun"))
+(allow file-read-metadata (literal "/Users/amin/.bun/install"))
+(allow file-read-metadata (literal "/Users/amin/.bun/install/global"))
+(allow file-read-metadata (literal "/Users/amin/.bun/install/global/node_modules"))
+(allow file-read-metadata (literal "/Users/amin/.bun/install/global/node_modules/@openai"))
+(allow file-read-metadata (literal "/Users/amin/.codex"))
+(allow file-read-metadata (literal "/Users/amin/.codex/skills"))
 (allow file-read-metadata (literal "/Users/amin/.config"))
 (allow file-read-metadata (literal "/Users/amin/.config/nvim"))
-(allow file-read-metadata (literal "/Users/amin/.config/opencode"))
-(allow file-read-metadata (literal "/Users/amin/.config/opencode/skills"))
 (allow file-read-metadata (literal "/Users/amin/.cache"))
 (allow file-read-metadata (literal "/Users/amin/.local"))
 (allow file-read-metadata (literal "/Users/amin/.local/share"))
